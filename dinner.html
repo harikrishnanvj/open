@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinner Invite</title>
+<style>
+
+        /* Basic page styling */
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-direction: column;
+
+            background-image: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092'); /* Placeholder food image */
+
+            background-size: cover;
+
+            background-position: center;
+
+            font-family: Arial, sans-serif;
+
+        }
+
+        h1 {
+
+            color: white;
+
+            text-shadow: 2px 2px 5px black;
+
+            font-size: 2.5em;
+
+            text-align: center;
+
+        }
+
+        .buttons {
+
+            margin-top: 30px;
+
+        }
+
+        button {
+
+            font-size: 1.2em;
+
+            padding: 15px 30px;
+
+            margin: 0 20px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+        }
+
+        #yesBtn {
+
+            background-color: #28a745;
+
+            color: white;
+
+        }
+
+        #noBtn {
+
+            background-color: #dc3545;
+
+            color: white;
+
+            position: absolute; /* Needed for movement */
+
+        }
+</style>
+</head>
+<body>
+<h1>Do you want to go out for dinner?</h1>
+<div class="buttons">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+<script>
+
+        // Step 1: Make "No" button move randomly
+
+        const noBtn = document.getElementById('noBtn');
+
+        document.addEventListener('mousemove', (e) => {
+
+            const x = e.clientX;
+
+            const y = e.clientY;
+
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const distance = Math.hypot(btnRect.x - x, btnRect.y - y);
+
+            if (distance < 100) { // Move button if cursor is close
+
+                const newX = Math.random() * (window.innerWidth - btnRect.width);
+
+                const newY = Math.random() * (window.innerHeight - btnRect.height);
+
+                noBtn.style.left = `${newX}px`;
+
+                noBtn.style.top = `${newY}px`;
+
+            }
+
+        });
+
+        // Step 2: Action when "Yes" is clicked
+
+        const yesBtn = document.getElementById('yesBtn');
+
+        yesBtn.addEventListener('click', () => {
+
+            // Replace page content with celebration
+
+            document.body.innerHTML = `
+<h1 style="color: yellow; text-align: center; text-shadow: 2px 2px 5px black;">
+
+                    Yay! Dinner time! 🎉
+</h1>
+<img src="https://media.giphy.com/media/l0HlOvJ7yaacpuSas/giphy.gif" 
+
+                     style="display:block; margin: 20px auto; max-width:80%;">
+
+            `;
+
+            document.body.style.background = 'black';
+
+        });
+</script>
+</body>
+</html>
+ 
